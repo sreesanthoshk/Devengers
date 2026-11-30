@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any
 
@@ -214,7 +215,18 @@ def _render_ai_sidebar_controls() -> tuple[str, str]:
         return api_key, model.strip()
 
 
+def _sync_streamlit_secrets() -> None:
+    """Copy top-level Streamlit Cloud secrets into os.environ when running in Cloud."""
+    try:
+        for key, value in st.secrets.items():
+            if isinstance(value, (str, int, float, bool)) and str(key) not in os.environ:
+                os.environ[str(key)] = str(value)
+    except Exception:  # noqa: BLE001 - no secrets.toml locally or in bare mode
+        pass
+
+
 def main() -> None:
+    _sync_streamlit_secrets()
     load_dotenv_file()
     st.title("🛡️ DataGuard AI")
     st.caption(
