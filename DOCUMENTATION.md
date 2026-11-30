@@ -12,16 +12,16 @@ The full working prototype of **DataGuard AI** has been implemented inside `Data
 
 | File / Folder | Owner Role (Plan) | What Was Built |
 | :--- | :--- | :--- |
-| `app.py` | Member 1 (Lead/Integration) & Member 4 (UI) | Full Streamlit web dashboard, sidebar rule configuration, KPI strip, Plotly charts, 5 interactive tabs, and download controls. |
-| `validation.py` | Member 2 (Data Validation) | Deterministic validation engine (`auto_detect_rules`, `run_validation`, `ValidationConfig`, `ValidationResult`) and transparent quality scoring. |
-| `ai_explanation.py` | Member 3 (Explanations / AI) | Deterministic rule-based explanations and remediation advice (`generate_rule_based_explanations`), plus optional privacy-safe Gemini API summaries (`generate_ai_summary`) with automatic offline fallback. |
-| `report.py` | Member 4 (Reporting) | Export generators for HTML (`build_html_report`), Markdown (`build_markdown_report`), JSON (`build_json_report`), and row-level issues CSV (`build_issues_csv`). |
-| `sample_data/sample_employees.csv` | Member 2 | Intentionally faulty 10-row synthetic employee dataset containing missing values, exact & key duplicates, invalid emails, bad phones, invalid dates, and out-of-range/non-numeric numbers. |
-| `sample_data/sample_employees_clean.csv` | Member 2 | Clean 8-row synthetic employee dataset used to verify a `100.0 / 100 (Grade A)` score. |
-| `tests/test_validation.py` | Member 1 & 2 | Unit tests for email/phone/date/numeric validators, auto-detection, clean vs. faulty sample datasets, and whitespace handling. |
-| `tests/test_explanations_and_report.py` | Member 3 & 4 | Unit tests for rule-based explanations, PII-free prompt sanitization, offline AI fallback, and CSV/Markdown/JSON/HTML report escaping. |
-| `requirements.txt` & `.venv/` | Member 1 (Setup) | Python 3.12 virtual environment with `pandas`, `streamlit`, `plotly`, `pytest`, `openpyxl`, and `google-genai` installed. |
-| `.gitignore` | Security | Excludes `.venv/`, `.env`, `.streamlit/secrets.toml`, caches, and keys from Git. |
+| `app.py` | Sree Santhosh (Lead/Integration(UI) ) | Full Streamlit web dashboard, sidebar rule configuration, KPI strip, Plotly charts, 5 interactive tabs, and download controls. |
+| `validation.py` | Barathi Priya (Data Validation) | Deterministic validation engine (`auto_detect_rules`, `run_validation`, `ValidationConfig`, `ValidationResult`) and transparent quality scoring. |
+| `ai_explanation.py` | Preethi (Explanations / AI) | Deterministic rule-based explanations and remediation advice (`generate_rule_based_explanations`), plus optional privacy-safe Gemini API summaries (`generate_ai_summary`) with automatic offline fallback. |
+| `report.py` | Swetha (Reporting) | Export generators for HTML (`build_html_report`), Markdown (`build_markdown_report`), JSON (`build_json_report`), and row-level issues CSV (`build_issues_csv`). |
+| `sample_data/sample_employees.csv` | Nanthini Devi | Intentionally faulty 10-row synthetic employee dataset containing missing values, exact & key duplicates, invalid emails, bad phones, invalid dates, and out-of-range/non-numeric numbers. |
+| `sample_data/sample_employees_clean.csv` | Nanthini Devi | Clean 8-row synthetic employee dataset used to verify a `100.0 / 100 (Grade A)` score. |
+| `tests/test_validation.py` | Swetha & Nanthini Devi | Unit tests for email/phone/date/numeric validators, auto-detection, clean vs. faulty sample datasets, and whitespace handling. |
+| `tests/test_explanations_and_report.py` | Swetha & Nanthini Devi | Unit tests for rule-based explanations, PII-free prompt sanitization, offline AI fallback, and CSV/Markdown/JSON/HTML report escaping. |
+| `requirements.txt` & `.venv/` | Sree Santhosh (Setup) | Python 3.12 virtual environment with `pandas`, `streamlit`, `plotly`, `pytest`, `openpyxl`, and `google-genai` installed. |
+| `.gitignore` | Sree Santhosh | Excludes `.venv/`, `.env`, `.streamlit/secrets.toml`, caches, and keys from Git. |
 
 ### Verification Status
 - **Automated unit tests:** 7/7 tests in `tests/` passed via `pytest`.
