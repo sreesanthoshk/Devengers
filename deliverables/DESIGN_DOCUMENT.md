@@ -2,7 +2,7 @@
 
 **Project:** DataGuard AI — Unified Data Quality, Automated Validation & AWS Source-to-Target Reconciliation Platform  
 **Tagline:** *Detect Errors. Improve Quality. Trust Your Data.*  
-**Version:** 2.1 (Streamlit Cloud + AWS Serverless Reconciliation + Dual-Mode Gemini AI)  
+**Tech:**  (Streamlit Cloud + AWS Serverless Reconciliation + Dual-Mode Gemini AI)  
 **Live App:** `https://dataguard-ai-devengers.streamlit.app`
 
 ---
