@@ -21,7 +21,7 @@ The full working prototype of **DataGuard AI** has been implemented inside `Data
 | `tests/test_validation.py` | Swetha & Nanthini Devi | Unit tests for email/phone/date/numeric validators, auto-detection, clean vs. faulty sample datasets, and whitespace handling. |
 | `tests/test_explanations_and_report.py` | Swetha & Nanthini Devi | Unit tests for rule-based explanations, PII-free prompt sanitization, offline AI fallback, and CSV/Markdown/JSON/HTML report escaping. |
 | `requirements.txt` & `.venv/` | Sree Santhosh (Setup) | Python 3.12 virtual environment with `pandas`, `streamlit`, `plotly`, `pytest`, `openpyxl`, and `google-genai` installed. |
-| `.gitignore` | Security | Excludes `.venv/`, `.env`, `.streamlit/secrets.toml`, caches, and keys from Git. |
+| `.gitignore` | Sree Santhosh | Excludes `.venv/`, `.env`, `.streamlit/secrets.toml`, caches, and keys from Git. |
 
 ### Verification Status
 - **Automated unit tests:** 7/7 tests in `tests/` passed via `pytest`.
