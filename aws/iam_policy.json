@@ -1,0 +1,70 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadSourceAndTargetS3Prefixes",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:HeadObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::${DATAGUARD_S3_BUCKET}/source/*",
+        "arn:aws:s3:::${DATAGUARD_S3_BUCKET}/target/*"
+      ]
+    },
+    {
+      "Sid": "ReadWriteReportsS3Prefix",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject"
+      ],
+      "Resource": [
+        "arn:aws:s3:::${DATAGUARD_S3_BUCKET}/reports/*"
+      ]
+    },
+    {
+      "Sid": "ListBucketWithPrefixCondition",
+      "Effect": "Allow",
+      "Action": [
+        "s3:ListBucket"
+      ],
+      "Resource": "arn:aws:s3:::${DATAGUARD_S3_BUCKET}",
+      "Condition": {
+        "StringLikeIfExists": {
+          "s3:prefix": [
+            "source/*",
+            "target/*",
+            "reports/*"
+          ]
+        }
+      }
+    },
+    {
+      "Sid": "StepFunctionsOrchestration",
+      "Effect": "Allow",
+      "Action": [
+        "states:StartExecution",
+        "states:DescribeExecution"
+      ],
+      "Resource": [
+        "arn:aws:states:${AWS_REGION}:${AWS_ACCOUNT_ID}:stateMachine:DataGuardReconciliationWorkflow",
+        "arn:aws:states:${AWS_REGION}:${AWS_ACCOUNT_ID}:execution:DataGuardReconciliationWorkflow:*"
+      ]
+    },
+    {
+      "Sid": "CloudWatchLogsAccess",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:CreateLogStream",
+        "logs:PutLogEvents",
+        "logs:DescribeLogStreams",
+        "logs:GetLogEvents",
+        "logs:FilterLogEvents"
+      ],
+      "Resource": "arn:aws:logs:${AWS_REGION}:${AWS_ACCOUNT_ID}:log-group:/aws/lambda/dataguard-ai-reconciliation:*"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+employee_id,full_name,email,phone,department,join_date,age,salary
+E001,Aarav Sharma,aarav.sharma@company.com,15550101001,Engineering,2022-03-15,29,85000
+E002,Priya Nair,priya.nair@company.com,(555) 234-5678,Product,2021/07/01,32,98500
+E003,Liam O'Connor,liam.oconnor@company.com,555-345-6789,,2023-01-10,27,72000
+E004,Maya Chen,maya.chen@company.com,+44 20 7946 0958,Data Science,2020-11-20,thirty-five,112000
+E006,Sofia Rossi,sofia.rossi@company.com,+39 06 5550 1234,Finance,2019-04-12,38,99000
+E007,Ethan Brooks,ethan.brooks@company.com,555-678-9012,Engineering,2024-02-18,25,79000
+E007,Ethan Brooks,ethan.brooks@company.com,555-678-9012,Engineering,2024-02-18,25,79000
+E008,Zara Al-Mansoor,zara.mansoor@company.com,+971 50 555 0199,Operations,2021-05-30,33,88000
+E009,Lucas Meyer,lucas.meyer@company.com,+49 30 5550 8811,Legal,2024-06-01,31,105000

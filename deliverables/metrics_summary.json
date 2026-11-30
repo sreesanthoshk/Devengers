@@ -1,0 +1,75 @@
+{
+  "faulty_dataset": {
+    "rows": 10,
+    "columns": 8,
+    "clean_rows": 2,
+    "missing_cells": 3,
+    "missing_rate_pct": 3.75,
+    "duplicates": 2,
+    "format_errors": 12,
+    "total_issues": 17,
+    "overall_score": 84.9,
+    "grade": "B",
+    "completeness": 96.2,
+    "uniqueness": 80.0,
+    "validity": 75.5
+  },
+  "clean_dataset": {
+    "rows": 8,
+    "overall_score": 100.0,
+    "grade": "A",
+    "total_issues": 0
+  },
+  "aws_reconciliation_live": {
+    "run_id": "dg-live-smoke-003",
+    "sfn_status": "SUCCEEDED",
+    "sfn_duration_sec": 4.141,
+    "bucket": "dataguard-ai-340450459404-us-east-1",
+    "source_key": "source/employees.csv",
+    "target_key": "target/employees.csv",
+    "source_quality_score": 100.0,
+    "target_quality_score": 95.9,
+    "source_rows": 8,
+    "target_rows": 9,
+    "matched_keys": 7,
+    "exact_matches": 3,
+    "match_rate_pct": 37.5,
+    "missing_in_target": 1,
+    "extra_in_target": 1,
+    "source_duplicates": 0,
+    "target_duplicates": 1,
+    "total_field_mismatches": 5,
+    "value_mismatches": 1,
+    "null_mismatches": 1,
+    "type_mismatches": 1,
+    "format_inconsistencies": 2,
+    "cloudwatch_events": 27
+  },
+  "aws_artifacts": {
+    "lambda_zip_bytes": 29729,
+    "pandas_layer_zip_bytes": 29809237
+  },
+  "scalability_benchmarks": [
+    {
+      "rows": 1000,
+      "validation_sec": 0.1115,
+      "validation_rows_per_sec": 8969,
+      "reconciliation_sec": 0.2521,
+      "reconciliation_rows_per_sec": 3967
+    },
+    {
+      "rows": 10000,
+      "validation_sec": 0.2597,
+      "validation_rows_per_sec": 38506,
+      "reconciliation_sec": 0.3634,
+      "reconciliation_rows_per_sec": 27518
+    },
+    {
+      "rows": 50000,
+      "validation_sec": 1.3455,
+      "validation_rows_per_sec": 37161,
+      "reconciliation_sec": 1.0258,
+      "reconciliation_rows_per_sec": 48742
+    }
+  ]
+}

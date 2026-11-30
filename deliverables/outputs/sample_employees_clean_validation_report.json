@@ -1,0 +1,188 @@
+{
+  "generated_at_utc": "2026-11-27T14:25:31.607589+00:00",
+  "dataset_name": "sample_employees_clean.csv",
+  "validation_result": {
+    "row_count": 8,
+    "column_count": 8,
+    "total_cells": 64,
+    "columns": [
+      "employee_id",
+      "full_name",
+      "email",
+      "phone",
+      "department",
+      "join_date",
+      "age",
+      "salary"
+    ],
+    "dtypes": {
+      "employee_id": "object",
+      "full_name": "object",
+      "email": "object",
+      "phone": "object",
+      "department": "object",
+      "join_date": "object",
+      "age": "object",
+      "salary": "object"
+    },
+    "missing_summary": [
+      {
+        "column": "employee_id",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "full_name",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "email",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "phone",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "department",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "join_date",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "age",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      },
+      {
+        "column": "salary",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 8,
+        "row_numbers": []
+      }
+    ],
+    "total_missing_cells": 0,
+    "missing_rate_pct": 0.0,
+    "exact_duplicate_rows": [],
+    "key_duplicate_rows": [],
+    "duplicate_keys_used": [
+      "employee_id"
+    ],
+    "effective_duplicate_count": 0,
+    "format_summaries": [
+      {
+        "column": "email",
+        "rule_type": "email",
+        "rule_description": "Valid email format (user@domain.tld)",
+        "checked_count": 8,
+        "valid_count": 8,
+        "invalid_count": 0,
+        "invalid_rate_pct": 0.0,
+        "sample_invalid_values": [],
+        "invalid_row_numbers": []
+      },
+      {
+        "column": "phone",
+        "rule_type": "phone",
+        "rule_description": "Valid phone number (7-15 digits, valid phone characters)",
+        "checked_count": 8,
+        "valid_count": 8,
+        "invalid_count": 0,
+        "invalid_rate_pct": 0.0,
+        "sample_invalid_values": [],
+        "invalid_row_numbers": []
+      },
+      {
+        "column": "join_date",
+        "rule_type": "date",
+        "rule_description": "Parseable calendar date",
+        "checked_count": 8,
+        "valid_count": 8,
+        "invalid_count": 0,
+        "invalid_rate_pct": 0.0,
+        "sample_invalid_values": [],
+        "invalid_row_numbers": []
+      },
+      {
+        "column": "age",
+        "rule_type": "numeric_range",
+        "rule_description": "Numeric value >= 18 and <= 100",
+        "checked_count": 8,
+        "valid_count": 8,
+        "invalid_count": 0,
+        "invalid_rate_pct": 0.0,
+        "sample_invalid_values": [],
+        "invalid_row_numbers": []
+      },
+      {
+        "column": "salary",
+        "rule_type": "numeric_range",
+        "rule_description": "Numeric value >= 0",
+        "checked_count": 8,
+        "valid_count": 8,
+        "invalid_count": 0,
+        "invalid_rate_pct": 0.0,
+        "sample_invalid_values": [],
+        "invalid_row_numbers": []
+      }
+    ],
+    "total_format_checked": 40,
+    "total_format_invalid": 0,
+    "issues": [],
+    "score": {
+      "overall_score": 100.0,
+      "grade": "A",
+      "completeness_score": 100.0,
+      "uniqueness_score": 100.0,
+      "validity_score": 100.0,
+      "weights": {
+        "completeness": 0.4,
+        "uniqueness": 0.25,
+        "validity": 0.35
+      },
+      "formula_details": {
+        "total_cells": 64,
+        "missing_cells": 0,
+        "total_rows": 8,
+        "duplicate_rows": 0,
+        "checked_format_cells": 40,
+        "invalid_format_cells": 0
+      }
+    },
+    "clean_row_count": 8
+  },
+  "explanations": [
+    {
+      "title": "All configured data quality checks passed",
+      "severity": "Info",
+      "category": "Summary",
+      "what_happened": "Analyzed 8 rows across 8 columns with a Data Quality Score of 100.0/100 (Grade A).",
+      "why_it_matters": "High completeness, uniqueness, and format validity mean the dataset is ready for downstream reporting or modeling.",
+      "suggested_fix": "No remediation required. Archive the validation report for auditability.",
+      "affected_rows": []
+    }
+  ],
+  "ai_summary": null
+}

@@ -1,0 +1,22 @@
+# Environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.dataguard_history.json
+dist/
+aws/dist/
+
+# Secrets & local configuration (never commit API keys or private data)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

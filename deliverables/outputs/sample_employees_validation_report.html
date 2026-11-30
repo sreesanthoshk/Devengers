@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DataGuard AI Report - sample_employees.csv</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 32px auto; max-width: 1000px; color: #1e293b; line-height: 1.5; padding: 0 16px; }
+  h1, h2 { color: #0f2942; }
+  .muted { color: #64748b; font-size: 0.92rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 20px 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; }
+  .kpi .label { font-size: 0.8rem; text-transform: uppercase; color: #475569; }
+  .kpi .val { font-size: 1.6rem; font-weight: 700; color: #0f2942; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 0.92rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 8px 10px; text-align: left; }
+  th { background: #0f2942; color: #ffffff; }
+  tr:nth-child(even) { background: #f8fafc; }
+  .card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; background: #ffffff; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .badge.high { background: #dc2626; }
+  .badge.medium { background: #d97706; }
+  .badge.low { background: #2563eb; }
+  .badge.info { background: #16a34a; }
+  .ai-box { white-space: pre-wrap; background: #f1f5f9; padding: 14px; border-radius: 8px; font-family: inherit; }
+</style>
+</head>
+<body>
+  <h1>DataGuard AI — Validation Report</h1>
+  <p class="muted">Dataset: <strong>sample_employees.csv</strong> &bull; Generated: 2026-11-27 14:25 UTC</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Quality Score</div><div class="val">84.9/100 (B)</div></div>
+    <div class="kpi"><div class="label">Completeness</div><div class="val">96.2%</div></div>
+    <div class="kpi"><div class="label">Uniqueness</div><div class="val">80.0%</div></div>
+    <div class="kpi"><div class="label">Validity</div><div class="val">75.5%</div></div>
+    <div class="kpi"><div class="label">Clean Rows</div><div class="val">2/10</div></div>
+    <div class="kpi"><div class="label">Issues Found</div><div class="val">17</div></div>
+  </div>
+
+  <section>
+    <h2>Missing Values by Column</h2>
+    <table>
+      <thead><tr><th>Column</th><th>Missing Count</th><th>Missing %</th></tr></thead>
+      <tbody><tr><td>employee_id</td><td>0</td><td>0.0%</td></tr>
+<tr><td>full_name</td><td>1</td><td>10.0%</td></tr>
+<tr><td>email</td><td>1</td><td>10.0%</td></tr>
+<tr><td>phone</td><td>0</td><td>0.0%</td></tr>
+<tr><td>department</td><td>1</td><td>10.0%</td></tr>
+<tr><td>join_date</td><td>0</td><td>0.0%</td></tr>
+<tr><td>age</td><td>0</td><td>0.0%</td></tr>
+<tr><td>salary</td><td>0</td><td>0.0%</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Duplicate Check</h2>
+    <p>Exact row duplicates: <strong>1</strong> |
+    Key duplicates (employee_id): <strong>2</strong></p>
+  </section>
+
+  <section>
+    <h2>Format &amp; Numeric Range Checks</h2>
+    <table><thead><tr><th>Column</th><th>Rule</th><th>Checked</th><th>Invalid</th><th>Invalid %</th><th>Samples</th></tr></thead><tbody><tr><td>email</td><td>Valid email format (user@domain.tld)</td><td>9</td><td>3</td><td>33.33%</td><td>liam.oconnor@invalid, maya.chen@@company.com, zara.mansoor@company</td></tr>
+<tr><td>phone</td><td>Valid phone number (7-15 digits, valid phone characters)</td><td>10</td><td>3</td><td>30.0%</td><td>12345, 555-abc-7890, 99999999999999999</td></tr>
+<tr><td>join_date</td><td>Parseable calendar date</td><td>10</td><td>2</td><td>20.0%</td><td>not-a-date, 2021-13-45</td></tr>
+<tr><td>age</td><td>Numeric value &gt;= 18 and &lt;= 100</td><td>10</td><td>3</td><td>30.0%</td><td>15, 145, thirty</td></tr>
+<tr><td>salary</td><td>Numeric value &gt;= 0</td><td>10</td><td>1</td><td>10.0%</td><td>-4500</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Explanations &amp; Suggested Fixes</h2>
+    <div class='card'><div class='badge medium'>Medium</div><h3>Missing values detected in 3 column(s)</h3><p><strong>What happened:</strong> Found 3 missing/empty cell(s) (3.75% of all cells): full_name (1 / 10.0%), email (1 / 10.0%), department (1 / 10.0%).</p><p><strong>Why it matters:</strong> Null or blank fields can silently drop records in joins, distort group-by counts, and cause downstream scripts to fail.</p><p><strong>Suggested fix:</strong> Fill required fields from the source system, apply a documented default/imputation rule for optional fields, or exclude incomplete rows.</p></div>
+<div class='card'><div class='badge high'>High</div><h3>Duplicate records detected (2 row(s))</h3><p><strong>What happened:</strong> Detected 1 exact row duplicate(s) and 2 key duplicate(s) on [employee_id] at row(s) #6, #9.</p><p><strong>Why it matters:</strong> Duplicate entities inflate KPIs (headcount, revenue, totals) and create conflicting records during updates.</p><p><strong>Suggested fix:</strong> Confirm whether repeated rows are accidental double-imports or conflicting updates, keep the authoritative record, and enforce a unique key constraint.</p></div>
+<div class='card'><div class='badge high'>High</div><h3>3 invalid email value(s) in &#x27;email&#x27;</h3><p><strong>What happened:</strong> 3 of 9 non-missing values (33.33%) in &#x27;email&#x27; failed rule (Valid email format (user@domain.tld)). Sample invalid values: `liam.oconnor@invalid`, `maya.chen@@company.com`, `zara.mansoor@company`.</p><p><strong>Why it matters:</strong> Invalid email addresses break automated notifications, user lookups, and CRM/identity deduplication.</p><p><strong>Suggested fix:</strong> Trim whitespace, fix missing domains or repeated &#x27;@&#x27; symbols, and verify bounced/typo domains with the source owner.</p></div>
+<div class='card'><div class='badge high'>High</div><h3>3 invalid phone value(s) in &#x27;phone&#x27;</h3><p><strong>What happened:</strong> 3 of 10 non-missing values (30.0%) in &#x27;phone&#x27; failed rule (Valid phone number (7-15 digits, valid phone characters)). Sample invalid values: `12345`, `555-abc-7890`, `99999999999999999`.</p><p><strong>Why it matters:</strong> Malformed phone numbers prevent SMS/voice outreach and fail downstream telco or CRM validation.</p><p><strong>Suggested fix:</strong> Strip alphabetic characters, check for truncated digits, and normalize numbers into a consistent format such as E.164 (e.g., +15550101001).</p></div>
+<div class='card'><div class='badge high'>High</div><h3>2 invalid date value(s) in &#x27;join_date&#x27;</h3><p><strong>What happened:</strong> 2 of 10 non-missing values (20.0%) in &#x27;join_date&#x27; failed rule (Parseable calendar date). Sample invalid values: `not-a-date`, `2021-13-45`.</p><p><strong>Why it matters:</strong> Unparseable or mixed-format dates cause sorting errors, broken time-series charts, and ETL pipeline failures.</p><p><strong>Suggested fix:</strong> Replace placeholder text with valid calendar dates and standardize all values to ISO-8601 (YYYY-MM-DD).</p></div>
+<div class='card'><div class='badge high'>High</div><h3>3 invalid numeric range value(s) in &#x27;age&#x27;</h3><p><strong>What happened:</strong> 3 of 10 non-missing values (30.0%) in &#x27;age&#x27; failed rule (Numeric value &gt;= 18 and &lt;= 100). Sample invalid values: `15`, `145`, `thirty`.</p><p><strong>Why it matters:</strong> Out-of-range or non-numeric values skew averages, totals, and ML/analytics models.</p><p><strong>Suggested fix:</strong> Inspect flagged rows for negative signs, unit mismatches, or text entries, and correct or quarantine invalid records before analysis.</p></div>
+<div class='card'><div class='badge high'>High</div><h3>1 invalid numeric range value(s) in &#x27;salary&#x27;</h3><p><strong>What happened:</strong> 1 of 10 non-missing values (10.0%) in &#x27;salary&#x27; failed rule (Numeric value &gt;= 0). Sample invalid values: `-4500`.</p><p><strong>Why it matters:</strong> Out-of-range or non-numeric values skew averages, totals, and ML/analytics models.</p><p><strong>Suggested fix:</strong> Inspect flagged rows for negative signs, unit mismatches, or text entries, and correct or quarantine invalid records before analysis.</p></div>
+  </section>
+
+  
+
+  <section>
+    <h2>Issue Details (up to 250 shown)</h2>
+    <table><thead><tr><th>Row #</th><th>Column</th><th>Category</th><th>Severity</th><th>Value</th><th>Details</th></tr></thead><tbody><tr><td>3</td><td>email</td><td>Email</td><td>High</td><td><code>liam.oconnor@invalid</code></td><td>Invalid email format in &#x27;email&#x27;.</td></tr>
+<tr><td>3</td><td>phone</td><td>Phone</td><td>High</td><td><code>12345</code></td><td>Invalid phone number in &#x27;phone&#x27; (expected 7-15 digits).</td></tr>
+<tr><td>4</td><td>join_date</td><td>Date</td><td>High</td><td><code>not-a-date</code></td><td>Unparseable date value in &#x27;join_date&#x27;.</td></tr>
+<tr><td>4</td><td>email</td><td>Email</td><td>High</td><td><code>maya.chen@@company.com</code></td><td>Invalid email format in &#x27;email&#x27;.</td></tr>
+<tr><td>5</td><td>email</td><td>Missing</td><td>Medium</td><td><code>&lt;missing&gt;</code></td><td>Missing or empty value in column &#x27;email&#x27;.</td></tr>
+<tr><td>5</td><td>age</td><td>Numeric Range</td><td>High</td><td><code>15</code></td><td>Value 15 is below minimum 18</td></tr>
+<tr><td>5</td><td>phone</td><td>Phone</td><td>High</td><td><code>555-abc-7890</code></td><td>Invalid phone number in &#x27;phone&#x27; (expected 7-15 digits).</td></tr>
+<tr><td>6</td><td>ALL</td><td>Duplicate</td><td>High</td><td><code>Row #6</code></td><td>Exact duplicate of an earlier row.</td></tr>
+<tr><td>7</td><td>department</td><td>Missing</td><td>Medium</td><td><code>&lt;missing&gt;</code></td><td>Missing or empty value in column &#x27;department&#x27;.</td></tr>
+<tr><td>7</td><td>age</td><td>Numeric Range</td><td>High</td><td><code>145</code></td><td>Value 145 exceeds maximum 100</td></tr>
+<tr><td>8</td><td>salary</td><td>Numeric Range</td><td>High</td><td><code>-4500</code></td><td>Value -4500 is below minimum 0</td></tr>
+<tr><td>9</td><td>employee_id</td><td>Duplicate</td><td>High</td><td><code>employee_id=E007</code></td><td>Duplicate key value(s) on [employee_id].</td></tr>
+<tr><td>10</td><td>join_date</td><td>Date</td><td>High</td><td><code>2021-13-45</code></td><td>Unparseable date value in &#x27;join_date&#x27;.</td></tr>
+<tr><td>10</td><td>email</td><td>Email</td><td>High</td><td><code>zara.mansoor@company</code></td><td>Invalid email format in &#x27;email&#x27;.</td></tr>
+<tr><td>10</td><td>full_name</td><td>Missing</td><td>Medium</td><td><code>&lt;missing&gt;</code></td><td>Missing or empty value in column &#x27;full_name&#x27;.</td></tr>
+<tr><td>10</td><td>age</td><td>Numeric Range</td><td>High</td><td><code>thirty</code></td><td>Value is not a valid number</td></tr>
+<tr><td>10</td><td>phone</td><td>Phone</td><td>High</td><td><code>99999999999999999</code></td><td>Invalid phone number in &#x27;phone&#x27; (expected 7-15 digits).</td></tr></tbody></table>
+  </section>
+</body>
+</html>

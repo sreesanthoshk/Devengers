@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>DataGuard AI Reconciliation Report - dg-live-smoke-003</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 32px auto; max-width: 1080px; color: #1e293b; line-height: 1.5; padding: 0 16px; }
+  h1, h2 { color: #0f2942; }
+  .muted { color: #64748b; font-size: 0.92rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 12px; margin: 20px 0; }
+  .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; }
+  .kpi .label { font-size: 0.78rem; text-transform: uppercase; color: #475569; }
+  .kpi .val { font-size: 1.45rem; font-weight: 700; color: #0f2942; margin-top: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 24px; font-size: 0.9rem; }
+  th, td { border: 1px solid #cbd5e1; padding: 7px 9px; text-align: left; }
+  th { background: #0f2942; color: #ffffff; }
+  tr:nth-child(even) { background: #f8fafc; }
+  code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; }
+</style>
+</head>
+<body>
+  <h1>DataGuard AI — Source-to-Target Reconciliation Report</h1>
+  <p class="muted">Run ID: <strong>dg-live-smoke-003</strong> &bull; Source: <strong>source/employees.csv</strong> &bull; Target: <strong>target/employees.csv</strong> &bull; Generated: 2026-11-27 14:16 UTC</p>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="label">Source Records</div><div class="val">8</div></div>
+    <div class="kpi"><div class="label">Target Records</div><div class="val">9</div></div>
+    <div class="kpi"><div class="label">Exact Matches</div><div class="val">3 (37.5%)</div></div>
+    <div class="kpi"><div class="label">Missing in Target</div><div class="val">1</div></div>
+    <div class="kpi"><div class="label">Extra in Target</div><div class="val">1</div></div>
+    <div class="kpi"><div class="label">Field Mismatches</div><div class="val">5</div></div>
+    <div class="kpi"><div class="label">Duplicates (S / T)</div><div class="val">0 / 1</div></div>
+    <div class="kpi"><div class="label">Type / Format Issues</div><div class="val">1 / 2</div></div>
+  </div>
+
+  <section>
+    <h2>Unmatched &amp; Duplicate Summary</h2>
+    <p><strong>Primary Keys:</strong> employee_id</p>
+    <p><strong>Missing Source Records in Target (1):</strong> <code>employee_id=E005</code></p>
+    <p><strong>Extra Target Records (1):</strong> <code>employee_id=E009</code></p>
+    <p><strong>Duplicate Rows:</strong> Source None | Target [7]</p>
+  </section>
+
+  <section>
+    <h2>Column Mapping, Nulls &amp; Data Type Comparison</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Source Col</th><th>Target Col</th><th>Source Type</th><th>Target Type</th>
+          <th>Compatible</th><th>Nulls (S/T)</th><th>Value</th><th>Null</th><th>Type</th><th>Format</th>
+        </tr>
+      </thead>
+      <tbody><tr><td>employee_id</td><td>employee_id</td><td>string</td><td>string</td><td>Yes</td><td>0 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>full_name</td><td>full_name</td><td>string</td><td>string</td><td>Yes</td><td>0 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>email</td><td>email</td><td>string</td><td>string</td><td>Yes</td><td>0 / 0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>phone</td><td>phone</td><td>string</td><td>string</td><td>Yes</td><td>0 / 0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>department</td><td>department</td><td>string</td><td>string</td><td>Yes</td><td>0 / 1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>join_date</td><td>join_date</td><td>date</td><td>date</td><td>Yes</td><td>0 / 0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>age</td><td>age</td><td>numeric</td><td>numeric</td><td>Yes</td><td>0 / 0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>salary</td><td>salary</td><td>numeric</td><td>numeric</td><td>Yes</td><td>0 / 0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Field-Level Mismatches (up to 300 shown)</h2>
+    <table><thead><tr><th>Key</th><th>Rows (S/T)</th><th>Column</th><th>Mismatch Type</th><th>Source Value</th><th>Target Value</th><th>Details</th></tr></thead><tbody><tr><td><code>employee_id=E001</code></td><td>1 / 1</td><td>phone &rarr; phone</td><td>Format Inconsistency</td><td><code>+1-555-010-1001</code></td><td><code>15550101001</code></td><td>Same phone digits formatted differently (&#x27;+1-555-010-1001&#x27; vs &#x27;15550101001&#x27;).</td></tr>
+<tr><td><code>employee_id=E003</code></td><td>3 / 3</td><td>department &rarr; department</td><td>Null Mismatch</td><td><code>Sales</code></td><td><code>&lt;null&gt;</code></td><td>Value is null/empty in target only.</td></tr>
+<tr><td><code>employee_id=E002</code></td><td>2 / 2</td><td>join_date &rarr; join_date</td><td>Format Inconsistency</td><td><code>2021-07-01</code></td><td><code>2021/07/01</code></td><td>Same calendar date formatted differently (&#x27;2021-07-01&#x27; vs &#x27;2021/07/01&#x27;).</td></tr>
+<tr><td><code>employee_id=E004</code></td><td>4 / 4</td><td>age &rarr; age</td><td>Data Type Mismatch</td><td><code>35</code></td><td><code>thirty-five</code></td><td>One value is numeric while the other is non-numeric (&#x27;35&#x27; vs &#x27;thirty-five&#x27;).</td></tr>
+<tr><td><code>employee_id=E002</code></td><td>2 / 2</td><td>salary &rarr; salary</td><td>Value Mismatch</td><td><code>96000</code></td><td><code>98500</code></td><td>Numeric values differ (96000 vs 98500).</td></tr></tbody></table>
+  </section>
+</body>
+</html>

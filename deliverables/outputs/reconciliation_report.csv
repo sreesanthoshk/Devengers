@@ -1,0 +1,8 @@
+Record Status,Key,Source Row,Target Row,Source Column,Target Column,Mismatch Type,Source Value,Target Value,Details
+Missing in Target,employee_id=E005,5,,ALL,ALL,Missing Record,Present,<missing>,Source primary key was not found in target dataset.
+Extra in Target,employee_id=E009,,9,ALL,ALL,Extra Record,<missing>,Present,Target primary key does not exist in source dataset.
+Matched Key Discrepancy,employee_id=E001,1,1,phone,phone,Format Inconsistency,+1-555-010-1001,15550101001,Same phone digits formatted differently ('+1-555-010-1001' vs '15550101001').
+Matched Key Discrepancy,employee_id=E003,3,3,department,department,Null Mismatch,Sales,<null>,Value is null/empty in target only.
+Matched Key Discrepancy,employee_id=E002,2,2,join_date,join_date,Format Inconsistency,2021-07-01,2021/07/01,Same calendar date formatted differently ('2021-07-01' vs '2021/07/01').
+Matched Key Discrepancy,employee_id=E004,4,4,age,age,Data Type Mismatch,35,thirty-five,One value is numeric while the other is non-numeric ('35' vs 'thirty-five').
+Matched Key Discrepancy,employee_id=E002,2,2,salary,salary,Value Mismatch,96000,98500,Numeric values differ (96000 vs 98500).

@@ -1,0 +1,448 @@
+{
+  "generated_at_utc": "2026-11-27T14:25:31.572628+00:00",
+  "dataset_name": "sample_employees.csv",
+  "validation_result": {
+    "row_count": 10,
+    "column_count": 8,
+    "total_cells": 80,
+    "columns": [
+      "employee_id",
+      "full_name",
+      "email",
+      "phone",
+      "department",
+      "join_date",
+      "age",
+      "salary"
+    ],
+    "dtypes": {
+      "employee_id": "object",
+      "full_name": "object",
+      "email": "object",
+      "phone": "object",
+      "department": "object",
+      "join_date": "object",
+      "age": "object",
+      "salary": "object"
+    },
+    "missing_summary": [
+      {
+        "column": "employee_id",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 10,
+        "row_numbers": []
+      },
+      {
+        "column": "full_name",
+        "missing_count": 1,
+        "missing_pct": 10.0,
+        "non_missing_count": 9,
+        "row_numbers": [
+          10
+        ]
+      },
+      {
+        "column": "email",
+        "missing_count": 1,
+        "missing_pct": 10.0,
+        "non_missing_count": 9,
+        "row_numbers": [
+          5
+        ]
+      },
+      {
+        "column": "phone",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 10,
+        "row_numbers": []
+      },
+      {
+        "column": "department",
+        "missing_count": 1,
+        "missing_pct": 10.0,
+        "non_missing_count": 9,
+        "row_numbers": [
+          7
+        ]
+      },
+      {
+        "column": "join_date",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 10,
+        "row_numbers": []
+      },
+      {
+        "column": "age",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 10,
+        "row_numbers": []
+      },
+      {
+        "column": "salary",
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 10,
+        "row_numbers": []
+      }
+    ],
+    "total_missing_cells": 3,
+    "missing_rate_pct": 3.75,
+    "exact_duplicate_rows": [
+      6
+    ],
+    "key_duplicate_rows": [
+      6,
+      9
+    ],
+    "duplicate_keys_used": [
+      "employee_id"
+    ],
+    "effective_duplicate_count": 2,
+    "format_summaries": [
+      {
+        "column": "email",
+        "rule_type": "email",
+        "rule_description": "Valid email format (user@domain.tld)",
+        "checked_count": 9,
+        "valid_count": 6,
+        "invalid_count": 3,
+        "invalid_rate_pct": 33.33,
+        "sample_invalid_values": [
+          "liam.oconnor@invalid",
+          "maya.chen@@company.com",
+          "zara.mansoor@company"
+        ],
+        "invalid_row_numbers": [
+          3,
+          4,
+          10
+        ]
+      },
+      {
+        "column": "phone",
+        "rule_type": "phone",
+        "rule_description": "Valid phone number (7-15 digits, valid phone characters)",
+        "checked_count": 10,
+        "valid_count": 7,
+        "invalid_count": 3,
+        "invalid_rate_pct": 30.0,
+        "sample_invalid_values": [
+          "12345",
+          "555-abc-7890",
+          "99999999999999999"
+        ],
+        "invalid_row_numbers": [
+          3,
+          5,
+          10
+        ]
+      },
+      {
+        "column": "join_date",
+        "rule_type": "date",
+        "rule_description": "Parseable calendar date",
+        "checked_count": 10,
+        "valid_count": 8,
+        "invalid_count": 2,
+        "invalid_rate_pct": 20.0,
+        "sample_invalid_values": [
+          "not-a-date",
+          "2021-13-45"
+        ],
+        "invalid_row_numbers": [
+          4,
+          10
+        ]
+      },
+      {
+        "column": "age",
+        "rule_type": "numeric_range",
+        "rule_description": "Numeric value >= 18 and <= 100",
+        "checked_count": 10,
+        "valid_count": 7,
+        "invalid_count": 3,
+        "invalid_rate_pct": 30.0,
+        "sample_invalid_values": [
+          "15",
+          "145",
+          "thirty"
+        ],
+        "invalid_row_numbers": [
+          5,
+          7,
+          10
+        ]
+      },
+      {
+        "column": "salary",
+        "rule_type": "numeric_range",
+        "rule_description": "Numeric value >= 0",
+        "checked_count": 10,
+        "valid_count": 9,
+        "invalid_count": 1,
+        "invalid_rate_pct": 10.0,
+        "sample_invalid_values": [
+          "-4500"
+        ],
+        "invalid_row_numbers": [
+          8
+        ]
+      }
+    ],
+    "total_format_checked": 49,
+    "total_format_invalid": 12,
+    "issues": [
+      {
+        "row_number": 3,
+        "column": "email",
+        "category": "Email",
+        "severity": "High",
+        "value": "liam.oconnor@invalid",
+        "message": "Invalid email format in 'email'."
+      },
+      {
+        "row_number": 3,
+        "column": "phone",
+        "category": "Phone",
+        "severity": "High",
+        "value": "12345",
+        "message": "Invalid phone number in 'phone' (expected 7-15 digits)."
+      },
+      {
+        "row_number": 4,
+        "column": "join_date",
+        "category": "Date",
+        "severity": "High",
+        "value": "not-a-date",
+        "message": "Unparseable date value in 'join_date'."
+      },
+      {
+        "row_number": 4,
+        "column": "email",
+        "category": "Email",
+        "severity": "High",
+        "value": "maya.chen@@company.com",
+        "message": "Invalid email format in 'email'."
+      },
+      {
+        "row_number": 5,
+        "column": "email",
+        "category": "Missing",
+        "severity": "Medium",
+        "value": "<missing>",
+        "message": "Missing or empty value in column 'email'."
+      },
+      {
+        "row_number": 5,
+        "column": "age",
+        "category": "Numeric Range",
+        "severity": "High",
+        "value": "15",
+        "message": "Value 15 is below minimum 18"
+      },
+      {
+        "row_number": 5,
+        "column": "phone",
+        "category": "Phone",
+        "severity": "High",
+        "value": "555-abc-7890",
+        "message": "Invalid phone number in 'phone' (expected 7-15 digits)."
+      },
+      {
+        "row_number": 6,
+        "column": "ALL",
+        "category": "Duplicate",
+        "severity": "High",
+        "value": "Row #6",
+        "message": "Exact duplicate of an earlier row."
+      },
+      {
+        "row_number": 7,
+        "column": "department",
+        "category": "Missing",
+        "severity": "Medium",
+        "value": "<missing>",
+        "message": "Missing or empty value in column 'department'."
+      },
+      {
+        "row_number": 7,
+        "column": "age",
+        "category": "Numeric Range",
+        "severity": "High",
+        "value": "145",
+        "message": "Value 145 exceeds maximum 100"
+      },
+      {
+        "row_number": 8,
+        "column": "salary",
+        "category": "Numeric Range",
+        "severity": "High",
+        "value": "-4500",
+        "message": "Value -4500 is below minimum 0"
+      },
+      {
+        "row_number": 9,
+        "column": "employee_id",
+        "category": "Duplicate",
+        "severity": "High",
+        "value": "employee_id=E007",
+        "message": "Duplicate key value(s) on [employee_id]."
+      },
+      {
+        "row_number": 10,
+        "column": "join_date",
+        "category": "Date",
+        "severity": "High",
+        "value": "2021-13-45",
+        "message": "Unparseable date value in 'join_date'."
+      },
+      {
+        "row_number": 10,
+        "column": "email",
+        "category": "Email",
+        "severity": "High",
+        "value": "zara.mansoor@company",
+        "message": "Invalid email format in 'email'."
+      },
+      {
+        "row_number": 10,
+        "column": "full_name",
+        "category": "Missing",
+        "severity": "Medium",
+        "value": "<missing>",
+        "message": "Missing or empty value in column 'full_name'."
+      },
+      {
+        "row_number": 10,
+        "column": "age",
+        "category": "Numeric Range",
+        "severity": "High",
+        "value": "thirty",
+        "message": "Value is not a valid number"
+      },
+      {
+        "row_number": 10,
+        "column": "phone",
+        "category": "Phone",
+        "severity": "High",
+        "value": "99999999999999999",
+        "message": "Invalid phone number in 'phone' (expected 7-15 digits)."
+      }
+    ],
+    "score": {
+      "overall_score": 84.9,
+      "grade": "B",
+      "completeness_score": 96.2,
+      "uniqueness_score": 80.0,
+      "validity_score": 75.5,
+      "weights": {
+        "completeness": 0.4,
+        "uniqueness": 0.25,
+        "validity": 0.35
+      },
+      "formula_details": {
+        "total_cells": 80,
+        "missing_cells": 3,
+        "total_rows": 10,
+        "duplicate_rows": 2,
+        "checked_format_cells": 49,
+        "invalid_format_cells": 12
+      }
+    },
+    "clean_row_count": 2
+  },
+  "explanations": [
+    {
+      "title": "Missing values detected in 3 column(s)",
+      "severity": "Medium",
+      "category": "Missing",
+      "what_happened": "Found 3 missing/empty cell(s) (3.75% of all cells): full_name (1 / 10.0%), email (1 / 10.0%), department (1 / 10.0%).",
+      "why_it_matters": "Null or blank fields can silently drop records in joins, distort group-by counts, and cause downstream scripts to fail.",
+      "suggested_fix": "Fill required fields from the source system, apply a documented default/imputation rule for optional fields, or exclude incomplete rows.",
+      "affected_rows": [
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "title": "Duplicate records detected (2 row(s))",
+      "severity": "High",
+      "category": "Duplicate",
+      "what_happened": "Detected 1 exact row duplicate(s) and 2 key duplicate(s) on [employee_id] at row(s) #6, #9.",
+      "why_it_matters": "Duplicate entities inflate KPIs (headcount, revenue, totals) and create conflicting records during updates.",
+      "suggested_fix": "Confirm whether repeated rows are accidental double-imports or conflicting updates, keep the authoritative record, and enforce a unique key constraint.",
+      "affected_rows": [
+        6,
+        9
+      ]
+    },
+    {
+      "title": "3 invalid email value(s) in 'email'",
+      "severity": "High",
+      "category": "Email",
+      "what_happened": "3 of 9 non-missing values (33.33%) in 'email' failed rule (Valid email format (user@domain.tld)). Sample invalid values: `liam.oconnor@invalid`, `maya.chen@@company.com`, `zara.mansoor@company`.",
+      "why_it_matters": "Invalid email addresses break automated notifications, user lookups, and CRM/identity deduplication.",
+      "suggested_fix": "Trim whitespace, fix missing domains or repeated '@' symbols, and verify bounced/typo domains with the source owner.",
+      "affected_rows": [
+        3,
+        4,
+        10
+      ]
+    },
+    {
+      "title": "3 invalid phone value(s) in 'phone'",
+      "severity": "High",
+      "category": "Phone",
+      "what_happened": "3 of 10 non-missing values (30.0%) in 'phone' failed rule (Valid phone number (7-15 digits, valid phone characters)). Sample invalid values: `12345`, `555-abc-7890`, `99999999999999999`.",
+      "why_it_matters": "Malformed phone numbers prevent SMS/voice outreach and fail downstream telco or CRM validation.",
+      "suggested_fix": "Strip alphabetic characters, check for truncated digits, and normalize numbers into a consistent format such as E.164 (e.g., +15550101001).",
+      "affected_rows": [
+        3,
+        5,
+        10
+      ]
+    },
+    {
+      "title": "2 invalid date value(s) in 'join_date'",
+      "severity": "High",
+      "category": "Date",
+      "what_happened": "2 of 10 non-missing values (20.0%) in 'join_date' failed rule (Parseable calendar date). Sample invalid values: `not-a-date`, `2021-13-45`.",
+      "why_it_matters": "Unparseable or mixed-format dates cause sorting errors, broken time-series charts, and ETL pipeline failures.",
+      "suggested_fix": "Replace placeholder text with valid calendar dates and standardize all values to ISO-8601 (YYYY-MM-DD).",
+      "affected_rows": [
+        4,
+        10
+      ]
+    },
+    {
+      "title": "3 invalid numeric range value(s) in 'age'",
+      "severity": "High",
+      "category": "Numeric Range",
+      "what_happened": "3 of 10 non-missing values (30.0%) in 'age' failed rule (Numeric value >= 18 and <= 100). Sample invalid values: `15`, `145`, `thirty`.",
+      "why_it_matters": "Out-of-range or non-numeric values skew averages, totals, and ML/analytics models.",
+      "suggested_fix": "Inspect flagged rows for negative signs, unit mismatches, or text entries, and correct or quarantine invalid records before analysis.",
+      "affected_rows": [
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "title": "1 invalid numeric range value(s) in 'salary'",
+      "severity": "High",
+      "category": "Numeric Range",
+      "what_happened": "1 of 10 non-missing values (10.0%) in 'salary' failed rule (Numeric value >= 0). Sample invalid values: `-4500`.",
+      "why_it_matters": "Out-of-range or non-numeric values skew averages, totals, and ML/analytics models.",
+      "suggested_fix": "Inspect flagged rows for negative signs, unit mismatches, or text entries, and correct or quarantine invalid records before analysis.",
+      "affected_rows": [
+        8
+      ]
+    }
+  ],
+  "ai_summary": null
+}

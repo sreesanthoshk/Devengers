@@ -1,0 +1,18 @@
+Row #,Column,Category,Severity,Observed Value,Details
+3,email,Email,High,liam.oconnor@invalid,Invalid email format in 'email'.
+3,phone,Phone,High,12345,Invalid phone number in 'phone' (expected 7-15 digits).
+4,join_date,Date,High,not-a-date,Unparseable date value in 'join_date'.
+4,email,Email,High,maya.chen@@company.com,Invalid email format in 'email'.
+5,email,Missing,Medium,<missing>,Missing or empty value in column 'email'.
+5,age,Numeric Range,High,15,Value 15 is below minimum 18
+5,phone,Phone,High,555-abc-7890,Invalid phone number in 'phone' (expected 7-15 digits).
+6,ALL,Duplicate,High,Row #6,Exact duplicate of an earlier row.
+7,department,Missing,Medium,<missing>,Missing or empty value in column 'department'.
+7,age,Numeric Range,High,145,Value 145 exceeds maximum 100
+8,salary,Numeric Range,High,-4500,Value -4500 is below minimum 0
+9,employee_id,Duplicate,High,employee_id=E007,Duplicate key value(s) on [employee_id].
+10,join_date,Date,High,2021-13-45,Unparseable date value in 'join_date'.
+10,email,Email,High,zara.mansoor@company,Invalid email format in 'email'.
+10,full_name,Missing,Medium,<missing>,Missing or empty value in column 'full_name'.
+10,age,Numeric Range,High,thirty,Value is not a valid number
+10,phone,Phone,High,99999999999999999,Invalid phone number in 'phone' (expected 7-15 digits).

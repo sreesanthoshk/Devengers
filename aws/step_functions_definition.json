@@ -1,0 +1,99 @@
+{
+  "Comment": "DataGuard AI Automated Source-to-Target Validation and Reconciliation Workflow",
+  "StartAt": "ValidateSourceAndTarget",
+  "States": {
+    "ValidateSourceAndTarget": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${DATAGUARD_WORKER_LAMBDA_ARN}",
+        "Payload": {
+          "action": "validate_datasets",
+          "run_id.$": "$.run_id",
+          "bucket.$": "$.bucket",
+          "source_key.$": "$.source_key",
+          "target_key.$": "$.target_key",
+          "report_prefix.$": "$.report_prefix",
+          "primary_keys.$": "$.primary_keys",
+          "column_mappings.$": "$.column_mappings",
+          "trim_whitespace.$": "$.trim_whitespace",
+          "ignore_case.$": "$.ignore_case",
+          "numeric_tolerance.$": "$.numeric_tolerance",
+          "force_rerun.$": "$.force_rerun"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error_info",
+          "Next": "ReconciliationFailed"
+        }
+      ],
+      "Next": "ReconcileAndPublishReports"
+    },
+    "ReconcileAndPublishReports": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Parameters": {
+        "FunctionName": "${DATAGUARD_WORKER_LAMBDA_ARN}",
+        "Payload": {
+          "action": "reconcile_and_publish",
+          "run_id.$": "$.run_id",
+          "bucket.$": "$.bucket",
+          "source_key.$": "$.source_key",
+          "target_key.$": "$.target_key",
+          "report_prefix.$": "$.report_prefix",
+          "source_quality_score.$": "$.source_quality_score",
+          "target_quality_score.$": "$.target_quality_score",
+          "primary_keys.$": "$.primary_keys",
+          "column_mappings.$": "$.column_mappings",
+          "trim_whitespace.$": "$.trim_whitespace",
+          "ignore_case.$": "$.ignore_case",
+          "numeric_tolerance.$": "$.numeric_tolerance",
+          "force_rerun.$": "$.force_rerun"
+        }
+      },
+      "OutputPath": "$.Payload",
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": 2,
+          "MaxAttempts": 3,
+          "BackoffRate": 2.0
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "ResultPath": "$.error_info",
+          "Next": "ReconciliationFailed"
+        }
+      ],
+      "End": true
+    },
+    "ReconciliationFailed": {
+      "Type": "Fail",
+      "Error": "DataGuardReconciliationError",
+      "Cause": "Source-to-target validation or reconciliation task failed after retries."
+    }
+  }
+}

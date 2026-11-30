@@ -1,0 +1,30 @@
+{
+  "LambdaFunctionConfigurations": [
+    {
+      "Id": "DataGuardSourceCsvTrigger",
+      "LambdaFunctionArn": "arn:aws:lambda:${AWS_REGION}:${AWS_ACCOUNT_ID}:function:dataguard-ai-s3-trigger",
+      "Events": ["s3:ObjectCreated:*"],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            { "Name": "prefix", "Value": "source/" },
+            { "Name": "suffix", "Value": ".csv" }
+          ]
+        }
+      }
+    },
+    {
+      "Id": "DataGuardTargetCsvTrigger",
+      "LambdaFunctionArn": "arn:aws:lambda:${AWS_REGION}:${AWS_ACCOUNT_ID}:function:dataguard-ai-s3-trigger",
+      "Events": ["s3:ObjectCreated:*"],
+      "Filter": {
+        "Key": {
+          "FilterRules": [
+            { "Name": "prefix", "Value": "target/" },
+            { "Name": "suffix", "Value": ".csv" }
+          ]
+        }
+      }
+    }
+  ]
+}
