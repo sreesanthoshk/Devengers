@@ -13,6 +13,7 @@ aws/dist/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+.streamlit_cloud_secrets.toml
 *.pem
 *.key
 
