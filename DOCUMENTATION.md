@@ -12,7 +12,7 @@ The full working prototype of **DataGuard AI** has been implemented inside `Data
 
 | File / Folder | Owner Role (Plan) | What Was Built |
 | :--- | :--- | :--- |
-| `app.py` | Sree Santhosh (Lead/Integration) & Member 4 (UI) | Full Streamlit web dashboard, sidebar rule configuration, KPI strip, Plotly charts, 5 interactive tabs, and download controls. |
+| `app.py` | Sree Santhosh (Lead/Integration(UI) ) | Full Streamlit web dashboard, sidebar rule configuration, KPI strip, Plotly charts, 5 interactive tabs, and download controls. |
 | `validation.py` | Barathi Priya (Data Validation) | Deterministic validation engine (`auto_detect_rules`, `run_validation`, `ValidationConfig`, `ValidationResult`) and transparent quality scoring. |
 | `ai_explanation.py` | Preethi (Explanations / AI) | Deterministic rule-based explanations and remediation advice (`generate_rule_based_explanations`), plus optional privacy-safe Gemini API summaries (`generate_ai_summary`) with automatic offline fallback. |
 | `report.py` | Swetha (Reporting) | Export generators for HTML (`build_html_report`), Markdown (`build_markdown_report`), JSON (`build_json_report`), and row-level issues CSV (`build_issues_csv`). |
