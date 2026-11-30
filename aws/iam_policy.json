@@ -2,11 +2,11 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "ReadSourceAndTargetS3Prefixes",
+      "Sid": "ReadWriteSourceAndTargetS3Prefixes",
       "Effect": "Allow",
       "Action": [
         "s3:GetObject",
-        "s3:HeadObject"
+        "s3:PutObject"
       ],
       "Resource": [
         "arn:aws:s3:::${DATAGUARD_S3_BUCKET}/source/*",

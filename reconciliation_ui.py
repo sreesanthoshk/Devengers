@@ -427,16 +427,24 @@ def render_reconciliation_workspace(
                 effective_tgt_key = tgt_s3_key
                 effective_src_etag = src_etag
                 effective_tgt_etag = tgt_etag
-                if not effective_src_key:
-                    staged_src = f"{aws_cfg.source_prefix}{Path(src_name).stem}.csv"
-                    st.write(f"Staging local source dataset to `s3://{aws_cfg.s3_bucket}/{staged_src}`...")
-                    effective_src_etag = upload_dataframe_to_s3(aws_cfg, src_df, staged_src)
-                    effective_src_key = staged_src
-                if not effective_tgt_key:
-                    staged_tgt = f"{aws_cfg.target_prefix}{Path(tgt_name).stem}.csv"
-                    st.write(f"Staging local target dataset to `s3://{aws_cfg.s3_bucket}/{staged_tgt}`...")
-                    effective_tgt_etag = upload_dataframe_to_s3(aws_cfg, tgt_df, staged_tgt)
-                    effective_tgt_key = staged_tgt
+                try:
+                    if not effective_src_key:
+                        staged_src = f"{aws_cfg.source_prefix}{Path(src_name).stem}.csv"
+                        st.write(f"Staging local source dataset to `s3://{aws_cfg.s3_bucket}/{staged_src}`...")
+                        effective_src_etag = upload_dataframe_to_s3(aws_cfg, src_df, staged_src)
+                        effective_src_key = staged_src
+                    if not effective_tgt_key:
+                        staged_tgt = f"{aws_cfg.target_prefix}{Path(tgt_name).stem}.csv"
+                        st.write(f"Staging local target dataset to `s3://{aws_cfg.s3_bucket}/{staged_tgt}`...")
+                        effective_tgt_etag = upload_dataframe_to_s3(aws_cfg, tgt_df, staged_tgt)
+                        effective_tgt_key = staged_tgt
+                except Exception as exc:  # noqa: BLE001
+                    st.error(
+                        f"Failed to stage local dataset to S3 (ensure IAM policy allows s3:PutObject on "
+                        f"`{aws_cfg.source_prefix}*` and `{aws_cfg.target_prefix}*`): {exc}"
+                    )
+                    status_box.update(label="S3 staging permission error", state="error")
+                    return
 
                 run_id = "dg-" + compute_idempotency_key(
                     source_name=effective_src_key,
