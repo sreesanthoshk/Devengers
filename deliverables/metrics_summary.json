@@ -1,4 +1,14 @@
 {
+  "verification": {
+    "pytest_summary": "20 passed in 6.41s",
+    "pytest_duration_sec": 10.36,
+    "streamlit_cloud_url": "https://dataguard-ai-devengers.streamlit.app",
+    "iam_user": "dataguard-streamlit-cloud",
+    "dq_gemini_used": true,
+    "dq_gemini_status": "Advisory AI summary generated with Google Gemini (gemini-3.5-flash) using anonymized aggregate metrics only.",
+    "recon_gemini_used": true,
+    "recon_gemini_status": "Advisory AI summary generated with Google Gemini (gemini-3.5-flash) using anonymized aggregate metrics only."
+  },
   "faulty_dataset": {
     "rows": 10,
     "columns": 8,
@@ -43,7 +53,8 @@
     "null_mismatches": 1,
     "type_mismatches": 1,
     "format_inconsistencies": 2,
-    "cloudwatch_events": 27
+    "s3_history_runs": 9,
+    "cloudwatch_events": 33
   },
   "aws_artifacts": {
     "lambda_zip_bytes": 29729,
@@ -52,24 +63,24 @@
   "scalability_benchmarks": [
     {
       "rows": 1000,
-      "validation_sec": 0.1115,
-      "validation_rows_per_sec": 8969,
-      "reconciliation_sec": 0.2521,
-      "reconciliation_rows_per_sec": 3967
+      "validation_sec": 0.0691,
+      "validation_rows_per_sec": 14472,
+      "reconciliation_sec": 0.152,
+      "reconciliation_rows_per_sec": 6579
     },
     {
       "rows": 10000,
-      "validation_sec": 0.2597,
-      "validation_rows_per_sec": 38506,
-      "reconciliation_sec": 0.3634,
-      "reconciliation_rows_per_sec": 27518
+      "validation_sec": 0.2043,
+      "validation_rows_per_sec": 48948,
+      "reconciliation_sec": 0.2841,
+      "reconciliation_rows_per_sec": 35199
     },
     {
       "rows": 50000,
-      "validation_sec": 1.3455,
-      "validation_rows_per_sec": 37161,
-      "reconciliation_sec": 1.0258,
-      "reconciliation_rows_per_sec": 48742
+      "validation_sec": 0.9351,
+      "validation_rows_per_sec": 53470,
+      "reconciliation_sec": 0.6268,
+      "reconciliation_rows_per_sec": 79770
     }
   ]
 }

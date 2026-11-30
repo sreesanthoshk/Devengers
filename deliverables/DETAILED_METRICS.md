@@ -1,16 +1,17 @@
 # DataGuard AI — Detailed Metrics Report
 
-All metrics below were measured directly from the executed codebase, automated test suite, synthetic benchmarks, and live AWS Step Functions / S3 / CloudWatch runs (`us-east-1`, account `340450459404`). Raw machine-readable metrics are stored in [metrics_summary.json](metrics_summary.json).
+All metrics below were measured directly from the executed codebase, automated test suite, synthetic scalability benchmarks, live Google Gemini (`gemini-3.5-flash`) API calls, and live AWS Step Functions / S3 / CloudWatch runs (`us-east-1`, account `340450459404`). Raw machine-readable metrics are stored in [metrics_summary.json](metrics_summary.json).
 
 ---
 
-## 1. Automated Verification & Code Quality Metrics
+## 1. Automated Verification, Cloud & AI Metrics
 
 | Check | Scope | Result | Measured Timing |
 | :--- | :--- | :--- | :--- |
-| **Pytest Unit Suite** | `test_validation.py`, `test_explanations_and_report.py`, `test_reconciliation.py`, `test_aws_integration.py` | **18 / 18 Passed (100%)** | `5.54s` |
-| **Streamlit UI Smoke Test (`AppTest`)** | Mode 1 (Data Quality Validation) & Mode 2 (Source-to-Target Reconciliation & AWS) | **Passed (0 exceptions)** | — |
-| **Live AWS S3 Auto-Trigger** | `source/employees.csv` + `target/employees.csv` → `dataguard-ai-s3-trigger` → Step Functions `dg-fc506d447cfbbc46a5fb609e` | **SUCCEEDED** (no recursion) | — |
+| **Pytest Unit Suite** | `test_validation.py`, `test_explanations_and_report.py`, `test_reconciliation.py`, `test_aws_integration.py` | **20 / 20 Passed (100%)** | `6.41s` (`10.36s` subprocess) |
+| **Live Streamlit Cloud App** | Deployed at `https://dataguard-ai-devengers.streamlit.app` with `_sync_streamlit_secrets` + IAM user `dataguard-streamlit-cloud` | **Deployed & Verified** | — |
+| **Data Quality Gemini Summary** | `generate_ai_summary` on `sample_employees.csv` (anonymized metrics only) | **Success (`gemini-3.5-flash`)** | — |
+| **Reconciliation Gemini Summary** | `generate_reconciliation_ai_summary` on `dg-live-smoke-003` (anonymized metrics only) | **Success (`gemini-3.5-flash`)** | — |
 | **Live AWS Step Functions Run** | `dg-live-smoke-003` (`ValidateSourceAndTarget` → `ReconcileAndPublishReports` → S3 JSON/CSV/HTML) | **SUCCEEDED** | `4.141s` |
 
 ---
@@ -33,7 +34,7 @@ Measured on the bundled sample datasets (`8` columns each):
 | **Validity Score (Weight 35%)** | `75.5 / 100` | `100.0 / 100` |
 | **Overall Data Quality Score** | **`84.9 / 100` (Grade `B`)** | **`100.0 / 100` (Grade `A`)** |
 
-Output artifacts saved in [outputs/](outputs/):
+Output artifacts saved in [outputs/](outputs/) (with embedded live Gemini AI summary):
 - [sample_employees_validation_report.html](outputs/sample_employees_validation_report.html)
 - [sample_employees_validation_report.md](outputs/sample_employees_validation_report.md)
 - [sample_employees_validation_report.json](outputs/sample_employees_validation_report.json)
@@ -44,7 +45,7 @@ Output artifacts saved in [outputs/](outputs/):
 
 ## 3. Live AWS Source-to-Target Reconciliation Metrics
 
-Measured from live AWS Step Functions run **`dg-live-smoke-003`** on `s3://dataguard-ai-340450459404-us-east-1` (`source/employees.csv` vs `target/employees.csv`):
+Measured from live AWS Step Functions run **`dg-live-smoke-003`** on `s3://dataguard-ai-340450459404-us-east-1` (`source/employees.csv` vs `target/employees.csv`), queried with IAM user `dataguard-streamlit-cloud`:
 
 | Reconciliation Metric | Measured Value |
 | :--- | ---: |
@@ -64,25 +65,27 @@ Measured from live AWS Step Functions run **`dg-live-smoke-003`** on `s3://datag
 | **— Null Mismatches** | `1` |
 | **— Data Type Mismatches** | `1` |
 | **— Format Inconsistencies** | `2` |
-| **CloudWatch Log Events Recorded** | `27` |
+| **S3 Reconciliation History Runs Stored** | `9` |
+| **CloudWatch Log Events Recorded** | `33` |
 
-S3 & local output artifacts saved in [outputs/](outputs/):
+S3 & AI reconciliation output artifacts saved in [outputs/](outputs/):
 - [reconciliation_report.csv](outputs/reconciliation_report.csv)
 - [reconciliation_report.json](outputs/reconciliation_report.json)
 - [reconciliation_report.html](outputs/reconciliation_report.html)
 - [s3_run_metadata.json](outputs/s3_run_metadata.json)
+- [reconciliation_ai_summary.md](outputs/reconciliation_ai_summary.md)
 
 ---
 
 ## 4. Scalability & Performance Benchmarks
 
-Measured locally on synthetic 6-column datasets (`employee_id`, `email`, `phone`, `join_date`, `age`, `salary`) using the vectorized `run_validation` and `reconcile_datasets` engines:
+Measured on synthetic 6-column datasets (`employee_id`, `email`, `phone`, `join_date`, `age`, `salary`) using the vectorized `run_validation` and `reconcile_datasets` engines:
 
 | Dataset Rows | Validation Time (s) | Validation Throughput (rows/s) | Reconciliation Time (s) | Reconciliation Throughput (rows/s) |
 | ---: | ---: | ---: | ---: | ---: |
-| `1,000` | `0.1115` | `8,969` | `0.2521` | `3,967` |
-| `10,000` | `0.2597` | `38,506` | `0.3634` | `27,518` |
-| `50,000` | `1.3455` | `37,161` | `1.0258` | `48,742` |
+| `1,000` | `0.0691` | `14,472` | `0.1520` | `6,579` |
+| `10,000` | `0.2043` | `48,948` | `0.2841` | `35,199` |
+| `50,000` | `0.9351` | `53,470` | `0.6268` | `79,770` |
 
 ---
 

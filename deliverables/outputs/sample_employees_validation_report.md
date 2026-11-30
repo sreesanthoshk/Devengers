@@ -1,6 +1,6 @@
 # DataGuard AI Validation Report — `sample_employees.csv`
 
-*Generated: 2026-11-27 14:25 UTC*
+*Generated: 2026-11-30 09:14 UTC*
 
 ## 1. Executive Summary & Data Quality Score
 
@@ -76,3 +76,20 @@
 - **What happened:** 1 of 10 non-missing values (10.0%) in 'salary' failed rule (Numeric value >= 0). Sample invalid values: `-4500`.
 - **Why it matters:** Out-of-range or non-numeric values skew averages, totals, and ML/analytics models.
 - **Suggested fix:** Inspect flagged rows for negative signs, unit mismatches, or text entries, and correct or quarantine invalid records before analysis.
+
+## 6. Advisory AI Summary
+
+> Advisory AI summary generated with Google Gemini (gemini-3.5-flash) using anonymized aggregate metrics only.
+
+**DataGuard AI Executive Summary: sample_employees.csv**
+
+**1. Overall Dataset Health Assessment**
+The dataset received an overall score of **84.9/100 (Grade B)**. While Completeness is high at 96.2/100, actual usability is low: only **2 of 10 rows** are fully clean. Overall quality is driven down by lower scores in Validity (75.5/100) and Uniqueness (80.0/100), caused by formatting errors, range violations, and duplicate entries across the 8 columns.
+
+**2. Top 3 Prioritized Data Cleanup Actions**
+1. **Deduplicate Records:** Resolve the 2 duplicate rows identified by the `employee_id` primary key.
+2. **Correct Contact Details:** Fix the 3 invalid email formats (33.33% failure rate) and 3 invalid phone numbers (30.0% failure rate), and fill the 1 missing email address.
+3. **Remediate Date & Numeric Ranges:** Correct the invalid entries in `age` (3 rows outside 18–100), `join_date` (2 unparseable dates), and `salary` (1 invalid value), while resolving missing entries in `full_name` and `department`.
+
+**3. Preventive Rule Recommendation for Future Imports**
+Enforce automated intake validation rules that reject or flag records failing **uniqueness checks on `employee_id`**, **regex pattern matching for `email` and `phone`**, and **boundary constraints on `age` (18–100)** prior to data landing in the database.
